@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculator</title>
+    <style>
+        .cal{
+            height: 600px;
+            width: 370px;
+            border: 4px solid black;
+            justify-self: center;
+            text-align: center;
+            border-radius: 5%;
+            background-color: black;
+        }
+        .empty{
+            height: 180px;
+            width: 370px;
+            font-size: 40px;
+            text-align: right;
+            word-wrap: break-word;
+            align-content: end;
+            overflow: hidden;
+            color: white;
+        }
+        button{
+            height: 60px;
+            width: 60px;
+            font-size: 20px;
+            margin: 7px;
+            background-color: rgb(57, 50, 50);
+            color: white;
+            border-radius: 50px;
+        }
+        #plus,#minus,#divi,#mul,#equal{
+            color: white;
+            background-color: orange;
+        }
+        #ac,#del,#per{
+            color: black;
+            background-color: rgb(192, 178, 159);
+        }
+    </style>
+</head>
+<body>
+    <center><h1>CALCULATOR</h1></center>
+    <div class="cal">
+        <div class="empty"></div><hr>
+    <div>
+    <button id="ac" onclick="clearval()">AC</button>
+    <button id="del" onclick="dele()">Del</button>
+    <button id="per" onclick="addvalue('%')">%</button>
+    <button id="divi" onclick="addvalue('/')">÷</button>
+    <button id="one" onclick="addvalue('1')">1</button>
+    <button id="two" onclick="addvalue('2')">2</button>
+    <button id="three" onclick="addvalue('3')">3</button>
+    <button id="plus" onclick="addvalue('+')">+</button>
+    <button id="four" onclick="addvalue('4')">4</button>
+    <button id="five" onclick="addvalue('5')">5</button>
+    <button id="six" onclick="addvalue('6')">6</button>
+    <button id="minus" onclick="addvalue('-')">-</button>
+    <button id="seven" onclick="addvalue('7')">7</button>
+    <button id="eight" onclick="addvalue('8')">8</button>
+    <button id="nine" onclick="addvalue('9')">9</button>
+    <button id="mul" onclick="addvalue('x')">x</button>
+    <button id="zero" onclick="addvalue('0')">0</button>
+    <button id="dzero" onclick="addvalue('00')">00</button>
+    <button id="dot" onclick="addvalue('.')">.</button>
+    <button id="equal" onclick="calculate()">=</button>
+    </div>
+    </div>
+    <script>
+        let value=""
+        function addvalue(a){
+            value+=a;
+            document.getElementsByClassName("empty")[0].innerHTML=value
+        }
+        function clearval(){
+            value="";
+            document.getElementsByClassName("empty")[0].innerHTML=""
+        }
+        function dele(){
+            value=value.slice(0,-1);
+            document.getElementsByClassName("empty")[0].innerHTML=value
+        }
+        function calculate(){
+            try{
+                let operator = value.replace(/x/g, "*");
+                let result = eval(operator);  
+        document.getElementsByClassName("empty")[0].innerHTML = result;
+        value = result.toString();
+        } catch (e) {
+        document.getElementsByClassName("empty")[0].innerHTML = "undefined";
+        value = "";
+    }
+}
+    </script>
+    </body>
+</html>
